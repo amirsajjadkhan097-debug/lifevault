@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your vault | LifeVault</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <a class="logo" href="#dashboard">Life<span>Vault</span></a>
+    <div id="nav"></div>
+    <div class="who"><span id="who"></span><button id="out" type="button">Sign out</button></div>
+  </nav>
+  <main id="view" tabindex="-1"><p class="muted">Loading your vault…</p></main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script src="/js/supabase-client.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
