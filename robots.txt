@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /app
-Disallow: /login
-Sitemap: https://www.lifevault.digital/sitemap.xml
