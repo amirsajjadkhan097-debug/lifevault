@@ -1,44 +1,29 @@
-LIFEVault VERSION 6 — FINAL EMAIL-CONFIGURED PUBLISHING PACKAGE
+LIFEVAULT VERSION 7 — INTERACTIVE CATEGORY & RECORD RELEASE
 
-CONTENTS
-- index.html, style.css, app.js: responsive LifeVault app and homepage.
-- pages/: About, Contact, Privacy Policy, Terms & Conditions, Cookie Policy, Disclaimer.
-- Long-form original LifeVault guide on homepage (approximately 1,000 words).
-- manifest.webmanifest and sw.js: installable PWA shell / offline cache.
-- Backup export and restore using JSON.
-- supabase/schema.sql: cloud database schema and row-level security policies starter.
-- robots.txt and sitemap.xml: replace placeholder domain before publishing.
+Upload the CONTENTS of this folder to the root of your existing GitHub repository (not the outer folder). Keep index.html at repository root.
 
-IMPORTANT BEFORE PUBLISHING
-1. Replace amir71485@gmail.com on Contact, Privacy, Terms, Cookies and Disclaimer pages with a real monitored email.
-2. Replace https://YOUR-DOMAIN.example in robots.txt and sitemap.xml with the real HTTPS domain.
-3. Add a real About/Contact identity and business/operator details where appropriate for your jurisdiction.
-4. Review legal pages against your real hosting, analytics, cookies, advertising and data processing setup. These are starter templates, not legal advice.
-5. AdSense approval is not guaranteed. Ensure original useful content, clear navigation, a working site, no placeholder pages, valid ownership, and compliance with current Google publisher policies. There is no universal requirement to have a certain number of words, pages or videos. Videos are not a general prerequisite for AdSense approval.
-6. This release is local-first. Data remains in the current browser. Supabase cloud sync is NOT active just because schema.sql is included. To activate it, create a Supabase project, run schema.sql, configure auth and storage policies, then integrate the project URL and anon key in the client. Never use the service_role key in frontend code.
-7. Test forms, mobile layout, legal links, backups and PWA installation on the actual domain over HTTPS.
+Features in this release:
+- Clickable image-led category cards for appliances, AC/cooling, TVs, electronics, cars, motorcycles, documents and maintenance.
+- Asset records with photo, receipt/warranty attachment, purchase date, warranty months, calculated expiry, reminder, price, model, serial/reference and notes.
+- Open details, edit and delete saved assets.
+- Fuel log, trip distance calculations, service history, reminder list.
+- JSON backup and restore.
+- Responsive mobile-first visual category cards.
+- Sitemap and robots.txt for https://www.lifevault.digital/.
 
-LOCAL TEST
-Run a local static server in this folder (for example: python -m http.server 8000) and open http://localhost:8000. PWA installation requires HTTPS or localhost.
+IMPORTANT LIMITATIONS:
+This is a browser-local release. Data and uploaded attachments are stored in this browser's localStorage, not on a cloud database. Data does not sync across devices. Browser storage has limits and can be cleared by browser settings. Export backups regularly. Do not upload sensitive identity documents, passwords or payment-card details. Cloud authentication, database storage and reliable push notifications are not enabled.
 
+Attachments are limited to 1.5 MB each to reduce browser storage failures. If saving large images causes a quota error, reduce image size.
 
-VERSION 5 ADDITIONS
-- Dedicated Articles / Learning Center with three original practical guides.
-- FAQ section on homepage.
-- WebSite, Organization and SoftwareApplication structured data starter.
-- Expanded sitemap including articles and policy pages.
-- Article listing and internal links.
+DEPLOY ON VERCEL:
+1. Extract this ZIP on your computer.
+2. Open the LifeVault_v7 folder. Select every file and folder INSIDE it.
+3. In GitHub, open repository amirsajjadkhan097-debug/lifevault.
+4. Add file > Upload files. Drag the selected contents into the page.
+5. Commit changes directly to main. If GitHub asks to replace existing files, confirm.
+6. Vercel is connected to this GitHub repository, so a push to main automatically triggers a new deployment.
+7. Wait for Vercel deployment to show Ready, then open https://www.lifevault.digital and hard-refresh (Ctrl+F5).
 
-PUBLISHING CHECKLIST
-- Replace YOUR-DOMAIN.example in canonical links, structured data, sitemap and robots.
-- Replace amir71485@gmail.com with a monitored address.
-- Review each article for accuracy and add first-hand images/examples where genuinely available.
-- Add a real operator identity, working contact method and any required disclosures.
-- Do not add ads.txt or publisher IDs until an AdSense account issues the correct values.
-- AdSense approval is never guaranteed by a template, word count or structured data.
-
-FINAL CHECKLIST
-- Update YOUR-DOMAIN.example in sitemap.xml, robots.txt and the WebSite/Organization JSON-LD in index.html after choosing your domain.
-- Confirm the email inbox is active and monitored.
-- Review legal wording for the exact analytics, advertising, hosting and account features you enable.
-- Deploy the complete LifeVault_v5 folder contents to the web root; do not upload only index.html.
+The Google AdSense review decision is independent; no website package can guarantee approval.
+Contact: amir71485@gmail.com

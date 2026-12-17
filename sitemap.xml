@@ -1,2 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://YOUR-DOMAIN.example/</loc></url><url><loc>https://YOUR-DOMAIN.example/pages/about.html</loc></url><url><loc>https://YOUR-DOMAIN.example/pages/contact.html</loc></url><url><loc>https://YOUR-DOMAIN.example/pages/privacy.html</loc></url><url><loc>https://YOUR-DOMAIN.example/pages/terms.html</loc></url><url><loc>https://YOUR-DOMAIN.example/pages/cookies.html</loc></url><url><loc>https://YOUR-DOMAIN.example/pages/disclaimer.html</loc></url><url><loc>https://YOUR-DOMAIN.example/articles/</loc></url><url><loc>https://YOUR-DOMAIN.example/articles/home-inventory-checklist.html</loc></url><url><loc>https://YOUR-DOMAIN.example/articles/vehicle-maintenance-records.html</loc></url><url><loc>https://YOUR-DOMAIN.example/articles/warranty-tracking-guide.html</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://www.lifevault.digital/</loc></url>
+<url><loc>https://www.lifevault.digital/pages/about.html</loc></url>
+<url><loc>https://www.lifevault.digital/pages/contact.html</loc></url>
+<url><loc>https://www.lifevault.digital/pages/privacy.html</loc></url>
+<url><loc>https://www.lifevault.digital/pages/terms.html</loc></url>
+<url><loc>https://www.lifevault.digital/pages/cookies.html</loc></url>
+<url><loc>https://www.lifevault.digital/pages/disclaimer.html</loc></url>
+<url><loc>https://www.lifevault.digital/articles/index.html</loc></url>
+</urlset>
