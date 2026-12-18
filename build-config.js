@@ -2,9 +2,14 @@
 const fs = require('fs');
 const path = require('path');
 const url = process.env.SUPABASE_URL || '';
-const key = process.env.SUPABASE_ANON_KEY || '';
+let key = process.env.SUPABASE_ANON_KEY || '';
+let role = '';
+try { role = JSON.parse(Buffer.from(key.split('.')[1], 'base64').toString()).role; } catch (e) {}
+if (/^sb_secret_/.test(key) || role === 'service_role') {
+  console.warn('DANGER: a secret/service_role key was supplied. It was NOT published. Use the anon public key and rotate the exposed one.');
+  key = '';
+}
 try {
-  if (/service_role/i.test(key)) console.warn('WARNING: this looks like a service_role key. Use the anon public key only.');
   const dir = path.join(__dirname, 'public');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'config.js'),

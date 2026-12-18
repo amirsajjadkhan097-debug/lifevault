@@ -1,5 +1,5 @@
 # Status report (honest)
-Testing environment had no network or browser, so nothing below was run against live Supabase or a real browser.
+Tested in a headless browser with a simulated Supabase (37 automated checks passed, plus connection-check page and sign-up error messages: every module add/edit/delete/search/filter, validation, warranty expiry, fuel averages, trip distance, reminders, backup/restore, mobile layout). NOT yet tested against your real Supabase project, real email, or real file uploads.
 
 ## Checked here
 - JavaScript syntax (node --check) for app.js.
@@ -14,7 +14,7 @@ Registration, login, logout, password reset; assets and warranties with auto exp
 - Background push notifications (browser must be open).
 - Payments and Premium (pricing page is informational only).
 - Real tutorial videos (placeholders marked "coming soon").
-- Photos for category cards (emoji and gradient tiles used instead).
+- Real photographs: the site has photo slots (public/images/, see images/README.txt) but no photos are included. Without them, coloured tiles with icons are shown. Add your own free-licence photos (Unsplash/Pexels).
 - Account deletion button (by email request, stated in Privacy Policy).
 - Google AdSense / Analytics (hidden ad slot only; add scripts only after approval and update the Privacy and Cookie policies).
 - Mobile layout and Core Web Vitals not measured; run Lighthouse after deploy.

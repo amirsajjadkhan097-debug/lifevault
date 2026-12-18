@@ -22,9 +22,22 @@
   }
   const sb = window.lvClient;
   const emailOk = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  function nice(e) {
+    const m = (e && e.message) || '';
+    if (/failed to fetch|networkerror|load failed/i.test(m)) return 'Cannot reach Supabase. SUPABASE_URL in Vercel is probably wrong. Open /status to check.';
+    if (/invalid api key|apikey/i.test(m)) return 'Supabase rejected the key. Use the anon public key (starts with eyJ). Open /status to check.';
+    if (/not authorized|not allowed|only.*team|authorized/i.test(m) && /email/i.test(m)) return 'Supabase built-in email can only send to your own team email. Turn off Confirm email in Supabase for testing, or set up custom SMTP (see SETUP.md).';
+    if (/rate limit/i.test(m)) return 'Too many emails were sent. Wait about an hour, or set up custom SMTP in Supabase.';
+    if (/email not confirmed/i.test(m)) return 'Please confirm your email first. Check your inbox and spam folder.';
+    if (/invalid login/i.test(m)) return 'Wrong email or password, or the email is not confirmed yet.';
+    if (/already registered/i.test(m)) return 'This email already has an account. Try signing in.';
+    if (/signups not allowed|signup is disabled/i.test(m)) return 'Sign-ups are turned off in Supabase (Authentication, Providers, Email).';
+    if (/sending confirmation email|sending.*email/i.test(m)) return 'Supabase could not send the confirmation email. Set up SMTP, or turn off Confirm email while testing.';
+    return m || 'Something went wrong. Try again.';
+  }
   async function run(btn, fn) {
     clear(); btn.disabled = true;
-    try { await fn(); } catch (e) { show(e.message || 'Something went wrong. Try again.'); }
+    try { await fn(); } catch (e) { show(nice(e)); }
     btn.disabled = false;
   }
 

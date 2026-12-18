@@ -13,9 +13,17 @@
 3. Push this folder to https://github.com/amirsajjadkhan097-debug/lifevault (main branch) → Vercel redeploys.
 
 ## 3. Check it works
-- Open /login → register → confirm email → sign in. In Supabase → Table Editor you should see rows only after Phase 2 adds forms.
+- Open /status first: all lines should say PASS. Then /login, register, confirm email, sign in.
 - Not configured? The login page shows a clear warning instead of pretending to save.
 
 ## Notes
 - `config.js` is generated at build time and holds only the public anon key; data safety comes from RLS.
 - Status: written but NOT yet tested against a live Supabase project (no network here). Test steps above are yours to confirm.
+
+## Sign-up not working? (most common problems)
+1. Open `/status` on your site. Every line must say PASS.
+2. Supabase's built-in email only sends to your own team email and only a few per hour.
+   - For testing: Supabase, Authentication, Providers, Email, turn **Confirm email OFF**. New accounts then work instantly.
+   - For real users: Authentication, Emails, SMTP Settings, add a custom SMTP (for example Resend, Brevo or Gmail app password).
+3. After changing Vercel variables you must click **Redeploy**.
+4. Use the **anon public** key (starts with `eyJ`). If you only see `sb_publishable_` keys and sign-in fails, open the Legacy API Keys tab and use the anon key.

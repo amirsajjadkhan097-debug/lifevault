@@ -134,7 +134,9 @@
     const m = M[key];
     const vals = [...new Set(DB[m.t].map((r) => r[m.filter]).filter(Boolean))];
     const lbl = (v) => (m.filter === 'vehicle_id' ? vname(v) : m.filter === 'type' ? (v === 'car' ? 'Car' : 'Motorcycle') : v);
-    view.innerHTML = `<h1>${m.title}</h1>
+    const slug = (t) => t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+    const tiles = key === 'assets' ? `<div class="cats">${CATS.map((c) => `<button type="button" class="cat ${S.f === c ? 'on' : ''}" data-cat="${esc(c)}" style="--img:url(/images/cat/${slug(c)}.jpg)" aria-pressed="${S.f === c}"><span>${ICON[c]}</span>${esc(c)} <small>${DB.assets.filter((x) => x.category === c).length || ''}</small></button>`).join('')}</div>` : '';
+    view.innerHTML = `<h1>${m.title}</h1>${tiles}
     <div class="bar"><input id="q" type="search" placeholder="Search…" aria-label="Search" value="${esc(S.q)}"><select id="flt" aria-label="Filter"><option value="">All</option>${vals.map((v) => `<option value="${esc(v)}" ${S.f === v ? 'selected' : ''}>${esc(lbl(v))}</option>`).join('')}</select><button class="pri" data-act="add">${m.add}</button></div>
     ${key === 'fuel' ? '<p class="muted">Averages are exact between two full-tank fills. Partial fills are included in the next full-tank average, and the first full tank is only a baseline.</p>' : ''}<div id="list"></div>`;
     $('#q').oninput = (e) => { S.q = e.target.value; rows(key); };
@@ -234,6 +236,7 @@
   let cur = '';
   window.addEventListener('hashchange', () => { S.q = ''; S.f = ''; route(); view.focus(); });
   view.addEventListener('click', async (e) => {
+    const ct = e.target.closest('[data-cat]'); if (ct) { S.f = S.f === ct.dataset.cat ? '' : ct.dataset.cat; page('assets'); return; }
     const b = e.target.closest('[data-act]'); if (!b) return; const key = location.hash.slice(1), id = b.closest('.card') && b.closest('.card').dataset.id;
     if (b.dataset.act === 'add') openForm(key); else if (b.dataset.act === 'edit') openForm(key, id); else if (b.dataset.act === 'del') del(key, id);
     else if (b.dataset.act === 'open') { const { data, error } = await sb.storage.from('vault').createSignedUrl(b.dataset.path, 120); if (error) toast(error.message); else window.open(data.signedUrl, '_blank', 'noopener'); }
