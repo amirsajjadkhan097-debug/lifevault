@@ -13,28 +13,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"LifeVault","url":"https://www.lifevault.digital/","email":"amir71485@gmail.com"},{"@type":"WebSite","name":"LifeVault","url":"https://www.lifevault.digital/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is LifeVault free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every feature currently available is free. A Premium plan is planned for the future but is not on sale."}},{"@type":"Question","name":"Where is my data stored?","acceptedAnswer":{"@type":"Answer","text":"Your records and files are stored in your private account in a cloud database and storage service, protected by row-level access rules so each user can only reach their own data."}},{"@type":"Question","name":"Will I get reminders when the app is closed?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Reminders appear on your dashboard and as browser notifications when LifeVault is open. Background push notifications are not built."}},{"@type":"Question","name":"Can I export my data?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can download a JSON backup of your records and restore it later. Uploaded files are not inside the backup file."}},{"@type":"Question","name":"Is it safe to store identity documents?","acceptedAnswer":{"@type":"Answer","text":"Files are kept in a private bucket and are not publicly accessible, but they are not end-to-end encrypted. Store only what you are comfortable keeping with a cloud provider."}}]}]}</script>
 </head>
-<body>
-<a href="#main" style="position:absolute;left:-999px">Skip to content</a>
-<header class="top"><div class="wrap"><a class="logo" href="/">Life<span>Vault</span></a>
-<nav aria-label="Main"><a href="/#features">Features</a><a href="/#how">How it works</a><a href="/pricing">Pricing</a><a href="/tutorials">Tutorials</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
-<a class="btn" href="/login">Sign in</a><a class="btn pri" href="/login">Get started free</a></div></header>
+<body class="home-redesign">
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="LifeVault home"><span class="brand-mark">⌂</span>Life<span>Vault</span><small>Organize • Track • Never Forget</small></a>
+<nav aria-label="Main"><a class="active" href="/">Home</a><a href="/app">My Vault</a><a href="/app#reminders">Reminders</a><a href="/#features">Tools</a><a href="/pricing">Premium</a><a href="/tutorials">Help</a></nav>
+<a class="btn" href="/login">Login / Sign up</a></div></header>
 <main id="main">
-<section class="hero"><div class="wrap hero-grid"><div>
-<p class="eyebrow">Personal asset &amp; life management</p>
-<h1>Take Control of Your <span class="gold">Everyday Life.</span></h1>
-<p class="lead">LifeVault keeps your appliances, warranty cards, receipts, vehicles, fuel records and important documents in one private place, and tells you before a warranty ends or a service is due.</p>
-<div class="cta"><a class="btn pri" href="/login">Create your free vault</a><a class="btn" href="#features">See what it does</a></div>
-<ul class="trust"><li>Private cloud account</li><li>Row-level data protection</li><li>Free to start</li></ul></div>
-<div class="preview" role="img" aria-label="Example of the LifeVault dashboard layout"><div class="row"><div class="s"><b>12</b>Registered assets</div><div class="s"><b>9</b>Active warranties</div><div class="s"><b>2</b>Expiring soon</div><div class="s"><b>1</b>Overdue service</div></div><p class="note">Example layout with sample numbers. Your dashboard shows only your own records.</p></div></div></section>
-
-<section id="features"><div class="wrap"><p class="eyebrow">Features</p><h2>Everything you own, in one organized place</h2><hr class="rule"><p class="sub">Open any card to start adding records. Each area supports add, edit, delete, search, filters and file uploads.</p>
-<div class="cards">
-<a class="fc" href="/login"><div class="art" style="background:linear-gradient(135deg,#123a8a,#0a7fa0)"><span>🧊</span><img src="/images/features/assets.jpg" alt="Refrigerator and home appliances" loading="lazy" onerror="this.remove()"></div><div class="b"><h3>Assets &amp; Warranties</h3><p>Eleven categories from refrigerators to phones. Warranty expiry is calculated for you.</p><span class="go">Open →</span></div></a>
-<a class="fc" href="/login"><div class="art" style="background:linear-gradient(135deg,#3a1d8a,#2f7bff)"><span>🚗</span><img src="/images/features/vehicles.jpg" alt="Car and motorcycle" loading="lazy" onerror="this.remove()"></div><div class="b"><h3>Vehicles</h3><p>Cars and motorcycles with odometer, documents and total running cost.</p><span class="go">Open →</span></div></a>
-<a class="fc" href="/login"><div class="art" style="background:linear-gradient(135deg,#0a6a55,#27e0ff)"><span>⛽</span><img src="/images/features/fuel.jpg" alt="Fuel pump refuelling a car" loading="lazy" onerror="this.remove()"></div><div class="b"><h3>Fuel Tracker</h3><p>Tank-to-tank averages, cost per distance and clear notes on what is estimated.</p><span class="go">Open →</span></div></a>
-<a class="fc" href="/login"><div class="art" style="background:linear-gradient(135deg,#8a4b12,#ffc857)"><span>🔧</span><img src="/images/features/service.jpg" alt="Mechanic servicing a vehicle" loading="lazy" onerror="this.remove()"></div><div class="b"><h3>Service &amp; Maintenance</h3><p>Service history, invoices and upcoming or overdue reminders by date or mileage.</p><span class="go">Open →</span></div></a>
-<a class="fc" href="/login"><div class="art" style="background:linear-gradient(135deg,#123a8a,#7a5cff)"><span>🧭</span><img src="/images/features/trips.jpg" alt="Road trip route" loading="lazy" onerror="this.remove()"></div><div class="b"><h3>Trip Distance</h3><p>Log start and end odometer readings and see your total distance.</p><span class="go">Open →</span></div></a>
-<a class="fc" href="/login"><div class="art" style="background:linear-gradient(135deg,#1b2f5c,#3ddc97)"><span>📄</span><img src="/images/features/documents.jpg" alt="Important documents and folders" loading="lazy" onerror="this.remove()"></div><div class="b"><h3>Document Vault</h3><p>IDs, certificates, insurance and property papers with expiry reminders.</p><span class="go">Open →</span></div></a>
+<section class="hero"><div class="wrap hero-grid"><div class="hero-copy">
+<p class="eyebrow">Your personal life &amp; asset manager</p>
+<h1>Your Personal <span class="gold">Life &amp; Asset</span> Manager</h1>
+<p class="lead">Keep all your important things in one secure place — from warranty cards and receipts to vehicles, with smart reminders.</p>
+<ul class="hero-points"><li>Store documents &amp; warranty cards</li><li>Track maintenance &amp; fuel</li><li>Get smart reminders</li><li>Access anytime, anywhere</li></ul>
+<div class="cta"><a class="btn pri" href="/login">Get started free <span aria-hidden="true">→</span></a><a class="btn" href="#how">▷ Watch how it works</a></div>
+</div><div class="hero-art"><img src="/images/home-illustration.png" alt="Pencil-sketch illustration of a home, car, motorcycle and household assets protected by LifeVault"><div class="art-note">Smart management…<br>peace of mind!</div></div></div></section>
+<div class="ticker" aria-label="LifeVault benefits"><div class="wrap"><span class="live-dot">● Live</span><span>🔒 Private document vault</span><span>🛡️ Warranty reminders</span><span>🚗 Vehicle maintenance</span><span>⛽ Fuel &amp; trip tracking</span><span>☁️ Access anywhere</span></div></div>
+<section id="features" class="home-features"><div class="wrap"><p class="eyebrow">Everything in one place</p><h2>What would you like to manage today?</h2><p class="sub">Choose a category to organize your records and stay ahead of important dates.</p>
+<div class="cards home-cards">
+<a class="fc sketch-blue" href="/login"><div class="home-icon">🛡️</div><div class="b"><h3>Warranty &amp; Documents</h3><p>Keep receipts, warranty cards and important files together.</p><span class="go">Manage &amp; remind →</span></div></a>
+<a class="fc sketch-green" href="/login"><div class="home-icon">🚘</div><div class="b"><h3>Vehicles</h3><p>Save vehicle details, documents and running costs.</p><span class="go">Track your ride →</span></div></a>
+<a class="fc sketch-coral" href="/login"><div class="home-icon">🔧</div><div class="b"><h3>Maintenance</h3><p>Record services and know when the next one is due.</p><span class="go">Service tracker →</span></div></a>
+<a class="fc sketch-purple" href="/login"><div class="home-icon">⛽</div><div class="b"><h3>Fuel Tracker</h3><p>Log refuelling and understand your fuel averages.</p><span class="go">Monitor fuel →</span></div></a>
+<a class="fc sketch-mint" href="/login"><div class="home-icon">🧭</div><div class="b"><h3>Trips &amp; Distance</h3><p>Record journeys and calculate distance travelled.</p><span class="go">Calculate distance →</span></div></a>
+<a class="fc sketch-blue" href="/login"><div class="home-icon">🗂️</div><div class="b"><h3>Digital Vault</h3><p>Find your personal records whenever you need them.</p><span class="go">Keep safe →</span></div></a>
+<a class="fc sketch-gold" href="/pricing"><div class="home-icon">👑</div><div class="b"><h3>Premium Plan</h3><p>Explore the planned premium experience and pricing.</p><span class="go">Explore premium →</span></div></a>
 </div></div></section>
 
 <section id="how"><div class="wrap"><p class="eyebrow">Simple by design</p><h2>How it works</h2><p class="sub">Set up once, then add records as life happens.</p>

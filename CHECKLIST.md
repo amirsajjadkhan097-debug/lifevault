@@ -14,7 +14,7 @@ Registration, login, logout, password reset; assets and warranties with auto exp
 - Background push notifications (browser must be open).
 - Payments and Premium (pricing page is informational only).
 - Real tutorial videos (placeholders marked "coming soon").
-- Real photographs: the site has photo slots (public/images/, see images/README.txt) but no photos are included. Without them, coloured tiles with icons are shown. Add your own free-licence photos (Unsplash/Pexels).
+- Photos: real photographs supplied by the owner are in public/images/ (no AI-generated images). Check each photo licence before going live.
 - Account deletion button (by email request, stated in Privacy Policy).
 - Google AdSense / Analytics (hidden ad slot only; add scripts only after approval and update the Privacy and Cookie policies).
 - Mobile layout and Core Web Vitals not measured; run Lighthouse after deploy.

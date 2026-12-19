@@ -52,3 +52,24 @@ dialog::backdrop{background:#000a}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}.cat{position:relative;height:92px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,#0000 15%,#000d),var(--img) center/cover,#12285a;color:#fff;display:flex;align-items:flex-end;padding:8px;font-size:.8rem;text-align:left;line-height:1.2}.cat span{position:absolute;top:6px;right:8px;font-size:1.2rem;opacity:.55}.cat small{color:var(--cyan);margin-left:4px}.cat.on{outline:2px solid var(--cyan)}
 
 .logo{font-family:Playfair Display,Georgia,serif}.logo span{background:none;-webkit-text-fill-color:var(--gold);color:var(--gold)}h1,h2{font-family:Playfair Display,Georgia,serif;font-weight:600}.stat{border-top:2px solid var(--gold)}.stat b{font-family:Playfair Display,Georgia,serif}#nav a.on{box-shadow:inset 3px 0 0 var(--gold)}button.pri{border-radius:99px}.card:hover{border-color:#d8b46a66}
+
+
+/* Gentle pencil-sketch accents and restrained colour highlights. */
+body{
+  background-image:
+    radial-gradient(ellipse at 4% 5%,rgba(47,123,255,.10),transparent 24rem),
+    radial-gradient(ellipse at 98% 48%,rgba(169,154,255,.075),transparent 22rem);
+}
+.panel,.stat,.card,dialog{
+  box-shadow:0 12px 30px rgba(0,0,0,.14);
+}
+.panel{position:relative}
+.panel::after{
+  content:"";position:absolute;right:13px;top:12px;width:18px;height:18px;
+  border:2px solid var(--sketch-lilac,#a99aff);border-left-color:transparent;
+  border-bottom-color:transparent;border-radius:50%;opacity:.38;pointer-events:none;
+}
+.stat:nth-child(3n+1){border-top:2px solid #75d9bd88}
+.stat:nth-child(3n+2){border-top:2px solid #a99aff88}
+.stat:nth-child(3n){border-top:2px solid #ff8b7888}
+button:not(.pri):hover{border-color:#a99aff;box-shadow:0 5px 16px #a99aff18}

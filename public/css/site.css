@@ -57,3 +57,103 @@ table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid v
 footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:.92rem;background:#030712}footer .cols{display:flex;flex-wrap:wrap;gap:12px 28px;margin:14px 0}footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold2)}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding:56px 0 60px}body{font-size:16px}section{padding:52px 0}.cards{grid-template-columns:1fr}.hero h1{max-width:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* LifeVault visual refresh: subtle coloured-pencil details, without changing layout or controls. */
+:root{
+  --sketch-coral:#ff8b78;--sketch-lilac:#a99aff;--sketch-mint:#75d9bd;
+  --paper-glow:rgba(255,255,255,.035);
+}
+body{
+  background-image:
+    radial-gradient(ellipse at 8% 18%,rgba(47,123,255,.10),transparent 28rem),
+    radial-gradient(ellipse at 92% 58%,rgba(169,154,255,.08),transparent 26rem);
+}
+section:nth-of-type(even){position:relative}
+section:nth-of-type(even)::before{
+  content:"";position:absolute;left:max(12px,calc((100vw - 1140px)/2 - 28px));top:42px;
+  width:34px;height:34px;opacity:.52;pointer-events:none;
+  background:
+    linear-gradient(135deg,transparent 43%,var(--sketch-coral) 44% 48%,transparent 49%),
+    linear-gradient(45deg,transparent 43%,var(--sketch-lilac) 44% 48%,transparent 49%);
+  transform:rotate(-9deg);
+}
+.preview,.feature,.tile,.card,.panel{
+  box-shadow:0 14px 38px rgba(0,0,0,.16);
+}
+.feature,.tile{
+  position:relative;overflow:hidden;
+}
+.feature::after,.tile::after{
+  content:"";position:absolute;right:12px;top:10px;width:26px;height:26px;
+  border:2px solid var(--sketch-mint);border-left-color:transparent;border-bottom-color:transparent;
+  border-radius:50%;opacity:.38;transform:rotate(18deg);pointer-events:none;
+}
+.btn:not(.pri){border-color:#a99aff66}
+.btn:not(.pri):hover{border-color:var(--sketch-lilac);box-shadow:0 6px 20px #a99aff22}
+.gold{background-image:linear-gradient(90deg,var(--gold),var(--sketch-coral),var(--gold2))}
+@media(max-width:700px){
+  section:nth-of-type(even)::before{left:8px;top:20px;width:22px;height:22px}
+}
+
+/* LifeVault homepage redesign — light paper canvas with coloured-pencil accents. */
+.home-redesign{--bg:#f6f8ff;--panel:#fff;--line:#dce5f5;--text:#10254b;--muted:#52627e;--gold:#6a35d5;--gold2:#7b43e6;--blue:#1978f5;--cyan:#45a8ff;background:#f6f8ff;color:#10254b}
+.home-redesign body{background:#f6f8ff}
+.home-redesign .wrap{max-width:1320px}
+.home-redesign header.top{background:#ffffffed;border-bottom:1px solid #dce5f5;box-shadow:0 5px 22px #18315b0b}
+.home-redesign header .wrap{min-height:82px;gap:22px}
+.home-redesign .logo{color:#10254b;font:800 1.8rem var(--sans);line-height:1;display:flex;align-items:center;gap:7px;position:relative;padding-left:48px}
+.home-redesign .logo>span:not(.brand-mark){color:#7139db}
+.home-redesign .brand-mark{position:absolute;left:0;top:-9px;width:40px;height:47px;border:3px solid #176de0;border-radius:12px 12px 18px 18px;display:grid;place-items:center;color:#176de0;font-size:2rem;background:#eaf3ff}
+.home-redesign .logo small{display:block;position:absolute;left:48px;top:30px;white-space:nowrap;font-size:.61rem;font-weight:600;color:#52627e;letter-spacing:0}
+.home-redesign header nav{justify-content:center;gap:clamp(10px,1.7vw,25px)}
+.home-redesign header nav a{color:#1b2c50;font-weight:650;font-size:.87rem;letter-spacing:0}
+.home-redesign header nav a.active{background:#1878f5;color:#fff;padding:10px 17px;border-radius:30px;box-shadow:0 5px 12px #1878f533}
+.home-redesign .btn{border:1px solid #b9c9e6;background:#fff;color:#14284e;box-shadow:0 3px 10px #1d3b6c0b}
+.home-redesign .btn.pri{background:linear-gradient(100deg,#4c45ef,#087ff5);color:white;box-shadow:0 7px 18px #356ff344}
+.home-redesign .hero{padding:28px 0 18px;background:radial-gradient(ellipse at 73% 48%,#e3efff 0,transparent 43%),linear-gradient(110deg,#fff 0%,#f8faff 52%,#eff5ff 100%);overflow:hidden}
+.home-redesign .hero::after{display:none}
+.home-redesign .hero-grid{grid-template-columns:.88fr 1.12fr;gap:18px;min-height:390px}
+.home-redesign .eyebrow{color:#216fe1;letter-spacing:.12em}
+.home-redesign .hero h1{font:800 clamp(2.5rem,4.1vw,4.2rem)/1.05 var(--sans);letter-spacing:-.055em;max-width:12ch;margin-bottom:15px;color:#10254b}
+.home-redesign .gold{background:linear-gradient(90deg,#6c2bd9,#176fe9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-redesign .hero p.lead{font-size:1.08rem;line-height:1.55;color:#273a5d;max-width:54ch;margin:0}
+.home-redesign .hero-points{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:5px;color:#172b50;font-weight:600;font-size:.94rem}
+.home-redesign .hero-points li::before{content:'✓';display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#1eb65b;color:white;margin-right:9px;font-size:.8rem}
+.home-redesign .cta{margin-top:18px;gap:12px}
+.home-redesign .hero-art{position:relative;min-width:0}
+.home-redesign .hero-art img{display:block;width:100%;max-height:410px;object-fit:contain;filter:drop-shadow(0 12px 15px #244b7a12)}
+.home-redesign .art-note{position:absolute;right:1%;top:2%;font:italic 600 clamp(.85rem,1.6vw,1.25rem) var(--serif);color:#172c55;transform:rotate(4deg);text-align:center;text-decoration:underline;text-decoration-color:#7845d9;text-underline-offset:8px}
+.home-redesign .ticker{background:#10254b;color:#fff;overflow:hidden;border-radius:12px;margin:0 12px;box-shadow:0 5px 15px #10254b20}
+.home-redesign .ticker .wrap{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:43px;white-space:nowrap;font-size:.82rem;font-weight:600}
+.home-redesign .live-dot{color:#8ef0b5}
+.home-redesign .home-features{padding:30px 0 38px}
+.home-redesign section h2{font:800 clamp(1.7rem,3vw,2.35rem)/1.15 var(--sans);letter-spacing:-.035em;color:#10254b}
+.home-redesign .sub{color:#52627e;margin-bottom:20px}
+.home-redesign .home-cards{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.home-redesign .home-cards .fc{background:#fff;color:#10254b;border-radius:19px;border:1px solid #d9e5fa;box-shadow:0 5px 17px #264d7c0b;position:relative}
+.home-redesign .home-cards .fc:hover{transform:translateY(-4px);box-shadow:0 12px 25px #264d7c18}
+.home-redesign .home-icon{height:116px;display:grid;place-items:center;font-size:3.7rem;position:relative;isolation:isolate}
+.home-redesign .home-icon::before{content:'';position:absolute;inset:17px 20px;background:repeating-linear-gradient(155deg,transparent 0 8px,#438ce51c 9px 11px);border-radius:50%;z-index:-1;transform:rotate(-8deg)}
+.home-redesign .sketch-green .home-icon::before,.home-redesign .sketch-mint .home-icon::before{background:repeating-linear-gradient(155deg,transparent 0 8px,#39b98725 9px 11px)}
+.home-redesign .sketch-coral .home-icon::before{background:repeating-linear-gradient(155deg,transparent 0 8px,#ff866c29 9px 11px)}
+.home-redesign .sketch-purple .home-icon::before{background:repeating-linear-gradient(155deg,transparent 0 8px,#9a72ed2b 9px 11px)}
+.home-redesign .sketch-gold .home-icon::before{background:repeating-linear-gradient(155deg,transparent 0 8px,#e4b84a2b 9px 11px)}
+.home-redesign .home-cards .fc div.b{padding:5px 12px 15px;text-align:center}
+.home-redesign .home-cards .fc h3{font:750 1rem/1.25 var(--sans);min-height:2.5em;margin:0 0 6px}
+.home-redesign .home-cards .fc p{font-size:.79rem;line-height:1.42;color:#596984;min-height:4.3em}
+.home-redesign .home-cards .fc .go{display:block;margin-top:9px;padding:7px 5px;border-radius:22px;background:#e8f2ff;color:#124c9a;font-weight:700;letter-spacing:0;font-size:.76rem}
+.home-redesign .sketch-green .go,.home-redesign .sketch-mint .go{background:#e5f8ef!important;color:#08754b!important}
+.home-redesign .sketch-coral .go{background:#fff0e9!important;color:#a94a2d!important}
+.home-redesign .sketch-purple .go{background:#f1eaff!important;color:#6334b2!important}
+.home-redesign .sketch-gold .go{background:#fff6df!important;color:#8b6200!important}
+.home-redesign main>section:not(.hero):not(.home-features){background:#f6f8ff}
+.home-redesign .steps li,.home-redesign details,.home-redesign .ben div,.home-redesign article.guide{background:#fff;color:#10254b;border-color:#dce5f5}
+.home-redesign .steps li strong,.home-redesign .ben h3{color:#10254b}
+.home-redesign article.guide p,.home-redesign .ben p,.home-redesign details p{color:#52627e}
+.home-redesign footer{background:#10254b;color:#d7e2f7;border-color:#dce5f5}
+.home-redesign footer a{color:#d7e2f7}
+.home-redesign .skip-link{position:absolute;left:-999px}
+@media(max-width:1050px){.home-redesign .home-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.home-redesign header nav{order:3;flex-basis:100%;padding:0 0 12px}}
+@media(max-width:760px){.home-redesign header .wrap{padding-top:10px;gap:12px}.home-redesign header nav{overflow:auto;flex-wrap:nowrap;justify-content:flex-start;gap:16px}.home-redesign header nav a{white-space:nowrap}.home-redesign .hero{padding:28px 0 10px}.home-redesign .hero-grid{grid-template-columns:1fr;gap:4px}.home-redesign .hero h1{font-size:2.55rem;max-width:13ch}.home-redesign .hero-art img{max-height:290px}.home-redesign .art-note{font-size:.9rem;right:0}.home-redesign .ticker .wrap{overflow:hidden;justify-content:flex-start;gap:18px;min-height:42px}.home-redesign .home-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-redesign .home-icon{height:95px;font-size:3rem}.home-redesign .home-cards .fc p{min-height:0}.home-redesign .logo{font-size:1.5rem}.home-redesign header .btn{margin-left:auto;padding:9px 13px;font-size:.8rem}}
+@media(max-width:390px){.home-redesign .home-cards{grid-template-columns:1fr 1fr}.home-redesign .home-cards .fc div.b{padding-left:8px;padding-right:8px}}

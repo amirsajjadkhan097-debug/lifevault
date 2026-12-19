@@ -23,3 +23,17 @@ input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);o
 .foot a{color:var(--muted)}
 .hide{display:none}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+
+
+/* Soft coloured-pencil detail, keeping the sign-in form clear and accessible. */
+body::before{
+  content:"";position:fixed;left:7vw;bottom:8vh;width:90px;height:90px;
+  border:3px solid #75d9bd55;border-right-color:transparent;border-radius:50%;
+  transform:rotate(-24deg);pointer-events:none;
+}
+.card{position:relative;overflow:hidden}
+.card::after{
+  content:"";position:absolute;right:-13px;top:-15px;width:66px;height:66px;
+  border:3px solid #a99aff55;border-left-color:transparent;border-bottom-color:transparent;
+  border-radius:50%;transform:rotate(18deg);pointer-events:none;
+}
