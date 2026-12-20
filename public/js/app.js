@@ -5,7 +5,7 @@
   if (!window.lvConfigured) { view.innerHTML = '<div class="err">Cloud storage is not configured. Add SUPABASE_URL and SUPABASE_ANON_KEY in Vercel and redeploy (see SETUP.md). Nothing is being saved.</div><a href="/login">Back to sign in</a>'; return; }
   const sb = window.lvClient;
   const { data: { session } } = await sb.auth.getSession();
-  if (!session) { location.href = '/login'; return; }
+  if (!session) { const h = location.hash.slice(1); location.href = '/login' + (/^[a-z]+$/.test(h) ? '?next=' + h : ''); return; }
   const uid = session.user.id;
   $('#who').textContent = session.user.email;
   $('#out').onclick = async () => { await sb.auth.signOut(); location.href = '/login'; };
@@ -48,7 +48,7 @@
       f: [['vehicle_id', 'Vehicle', 'vehicle', 1], ['fuel_date', 'Date', 'date', 1], ['odometer', 'Odometer', 'number', 1], ['quantity', 'Fuel quantity', 'number', 1], ['unit', 'Unit', 'select', 1, [['litre', 'Litres'], ['gallon', 'Gallons']]], ['price_per_unit', 'Price per unit', 'number'], ['total', 'Total amount', 'number'], ['station', 'Fuel station', 'text'], ['full_tank', 'Filled the tank completely', 'checkbox', 0, null, true]],
       check: (p) => { if (p.quantity <= 0) throw new Error('Fuel quantity must be above zero.'); if (p.total == null && p.price_per_unit != null) p.total = Math.round(p.quantity * p.price_per_unit * 100) / 100; if (p.price_per_unit == null && p.total != null) p.price_per_unit = Math.round(p.total / p.quantity * 1000) / 1000; },
       head: (r) => { const s = fuelStats()[r.id] || {}, d = r.unit === 'gallon' ? 'mpg' : 'km/L';
-        return [`⛽ ${vname(r.vehicle_id)} · ${r.fuel_date}`, `${r.quantity} ${r.unit === 'gallon' ? 'gal' : 'L'} at odometer ${money(r.odometer)}${r.station ? ' · ' + esc(r.station) : ''}`,
+        return [`⛽ ${vname(r.vehicle_id)} · ${r.fuel_date}`, `${r.quantity} ${r.unit === 'gallon' ? 'gal' : 'L'} at odometer ${money(r.odometer)}${r.station ? ' · ' + r.station : ''}`,
           `<span class="chip">Total ${money(r.total)}</span>` + (s.avg ? `<span class="chip ok">${s.avg.toFixed(2)} ${d}</span><span class="chip">${money(s.dist)} driven</span><span class="chip">${s.cpk.toFixed(3)} per ${r.unit === 'gallon' ? 'mile' : 'km'}</span>` : `<span class="chip">${esc(s.note || 'Average needs a full-tank record')}</span>`)]; } },
     trips: { t: 'trips', title: 'Trips', add: 'Add trip', filter: 'vehicle_id', files: null,
       f: [['vehicle_id', 'Vehicle', 'vehicle', 1], ['trip_date', 'Date', 'date', 1], ['start_location', 'Starting location', 'text', 1], ['destination', 'Destination', 'text', 1], ['start_odometer', 'Starting odometer', 'number', 1], ['end_odometer', 'Ending odometer', 'number', 1], ['notes', 'Notes', 'textarea']],
@@ -111,7 +111,7 @@
     const rem = reminders(), today = todayStr();
     const active = DB.assets.filter((a) => a.warranty_expiry && a.warranty_expiry >= today).length;
     const expiring = rem.filter((r) => r.k === 'warranty').length, upcoming = rem.filter((r) => r.k === 'upcoming' || r.k === 'document').length, over = rem.filter((r) => r.k === 'overdue').length;
-    const svc = DB.service_records.reduce((a, x) => a + Number(x.cost || 0), 0), fuel = DB.fuel_logs.reduce((a, x) => a + Number(x.total || 0), 0);
+    const svc = DB.service_records.filter((x) => x.vehicle_id).reduce((a, x) => a + Number(x.cost || 0), 0), fuel = DB.fuel_logs.reduce((a, x) => a + Number(x.total || 0), 0);
     const fs = fuelStats(), last = DB.fuel_logs.find((r) => fs[r.id] && fs[r.id].avg);
     const months = []; for (let i = 5; i >= 0; i--) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); months.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}`); }
     const val = months.map((m) => ({ m, f: DB.fuel_logs.filter((x) => x.fuel_date.startsWith(m)).reduce((a, x) => a + Number(x.total || 0), 0), s: DB.service_records.filter((x) => x.service_date.startsWith(m)).reduce((a, x) => a + Number(x.cost || 0), 0) }));
@@ -244,5 +244,8 @@
 
   try { await load(); } catch (x) { view.innerHTML = `<div class="err">Could not load your data: ${esc(x.message)}. Check that schema.sql was run in Supabase.</div>`; return; }
   route();
-  if ('Notification' in window && Notification.permission === 'granted') reminders().slice(0, 3).forEach((r) => new Notification('LifeVault', { body: r.txt }));
+  if ('Notification' in window && Notification.permission === 'granted') {
+    let seen = ''; const key = 'lv_notified_' + uid; try { seen = localStorage.getItem(key) || ''; } catch (e) {}
+    if (seen !== todayStr()) { reminders().slice(0, 3).forEach((r) => new Notification('LifeVault', { body: r.txt })); try { localStorage.setItem(key, todayStr()); } catch (e) {} }
+  }
 })();

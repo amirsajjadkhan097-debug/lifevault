@@ -1,6 +1,8 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const msg = $('msg');
+  const _n = new URLSearchParams(location.search).get('next') || '';
+  const NEXT = /^[a-z]+$/.test(_n) ? '#' + _n : '';
   const show = (t, ok) => { msg.textContent = t; msg.className = 'msg ' + (ok ? 'ok' : 'err'); };
   const clear = () => { msg.className = 'msg'; msg.textContent = ''; };
   const views = ['signin', 'signup', 'reset', 'newpass'];
@@ -44,7 +46,7 @@
   $('f-signin').onsubmit = (e) => { e.preventDefault(); run(e.submitter, async () => {
     const { error } = await sb.auth.signInWithPassword({ email: $('si-email').value.trim(), password: $('si-pass').value });
     if (error) throw error;
-    location.href = '/app';
+    location.href = '/app' + NEXT;
   }); };
 
   $('f-signup').onsubmit = (e) => { e.preventDefault(); run(e.submitter, async () => {
@@ -55,7 +57,7 @@
     if (!$('su-terms').checked) throw new Error('Accept the Terms and Privacy Policy to continue.');
     const { data, error } = await sb.auth.signUp({ email, password: p, options: { emailRedirectTo: location.origin + '/login' } });
     if (error) throw error;
-    if (data.session) location.href = '/app';
+    if (data.session) location.href = '/app' + NEXT;
     else show('Account created. Check your email to confirm, then sign in.', true);
   }); };
 
@@ -73,11 +75,11 @@
     const { error } = await sb.auth.updateUser({ password: p });
     if (error) throw error;
     show('Password updated. Taking you to your vault…', true);
-    setTimeout(() => (location.href = '/app'), 1200);
+    setTimeout(() => (location.href = '/app' + NEXT), 1200);
   }); };
 
   sb.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY') view('newpass'); });
   sb.auth.getSession().then(({ data }) => {
-    if (data.session && !location.hash.includes('type=recovery')) location.href = '/app';
+    if (data.session && !location.hash.includes('type=recovery')) location.href = '/app' + NEXT;
   });
 })();
