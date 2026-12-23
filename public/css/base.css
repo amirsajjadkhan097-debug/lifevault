@@ -1,0 +1,47 @@
+/* LifeVault design tokens + shared primitives (marketing pages, blog, tools, login, app) */
+:root{
+  --bg:#f6f8ff;--card:#fff;--ink:#10254b;--text:#33466a;--muted:#5b6b88;--line:#dce5f5;--line2:#c9d6ee;
+  --pri:#2b6df0;--pri2:#4c45ef;--accent:#6a35d5;--ok:#17a561;--warn:#c77d00;--bad:#d6455d;
+  --okbg:#e3f7ed;--warnbg:#fff3d9;--badbg:#fde7ea;--soft:#eaf1ff;
+  --r:16px;--shadow:0 6px 22px #1c3d7418;--shadow2:0 18px 46px #1c3d7424;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:#1558c0}
+h1,h2,h3,h4{color:var(--ink);font-family:var(--font);letter-spacing:-.025em;line-height:1.2;margin:0 0 .5em}
+h1{font-weight:800}h2,h3{font-weight:750}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid #2b6df088;outline-offset:2px;border-radius:6px}
+.ico{width:1.25em;height:1.25em;vertical-align:-.2em;flex:none;color:inherit}
+.ico.lg{width:1.6em;height:1.6em}.ico.xl{width:2.2em;height:2.2em}
+.skip-link{position:absolute;left:-999px;top:0}
+.skip-link:focus{left:12px;top:12px;z-index:999;background:#fff;color:var(--ink);padding:10px 16px;border-radius:8px;box-shadow:var(--shadow2)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.muted{color:var(--muted)}
+.hide{display:none!important}
+
+/* buttons */
+.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--ink);font:600 .95rem var(--font);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;line-height:1.2}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px #1c3d7418}
+.btn.pri{background:linear-gradient(100deg,var(--pri2),var(--pri));color:#fff;border-color:transparent;box-shadow:0 8px 20px #3a5ff033}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 14px;font-size:.85rem}
+.btn.lg{padding:14px 26px;font-size:1rem}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* forms */
+label{display:block;font-weight:600;font-size:.9rem;color:var(--ink);margin:0 0 5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);font:inherit;min-height:44px}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+input[type=file]{padding:8px}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid #2b6df030;border-color:var(--pri)}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:var(--soft);color:#1c4a99;font-size:.78rem;font-weight:600;margin:0 6px 6px 0}
+.chip.ok{background:var(--okbg);color:#0b6e41}.chip.warn{background:var(--warnbg);color:#8a5700}.chip.bad{background:var(--badbg);color:#a3243a}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}

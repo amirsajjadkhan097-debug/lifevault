@@ -7,12 +7,13 @@
 <meta name="description" content="Sign in to LifeVault or create a free account to organize your assets, warranties, documents and vehicles in one secure place.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://www.lifevault.digital/login">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/auth.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/auth.css"><link rel="icon" href="/images/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b6df0">
 </head>
-<body>
+<body class="authbody">
 <main class="card">
-  <h1 class="brand">Life<span>Vault</span></h1>
-  <p class="tag">Your Life, Organized.</p>
+  <h1 class="brand"><span class="brand-mark"><svg class="ico"><use href="/images/icons.svg#logo"/></svg></span>Life<b>Vault</b></h1>
+  <p class="tag">Your life, organized. Free to start.</p>
+  <ul class="perks"><li><svg class="ico"><use href="/images/icons.svg#check"/></svg>Scan a bill and the details are filled in</li><li><svg class="ico"><use href="/images/icons.svg#check"/></svg>Reminders before warranties and documents expire</li><li><svg class="ico"><use href="/images/icons.svg#check"/></svg>Private by default, download or delete anytime</li></ul>
   <div class="tabs" id="tabs" role="tablist">
     <button id="t-signin" role="tab" aria-selected="true" type="button">Sign in</button>
     <button id="t-signup" role="tab" aria-selected="false" type="button">Create account</button>
@@ -29,9 +30,9 @@
     <label for="su-email">Email</label><input id="su-email" type="email" autocomplete="email" required>
     <label for="su-pass">Password (8+ characters)</label><input id="su-pass" type="password" autocomplete="new-password" required>
     <label for="su-pass2">Confirm password</label><input id="su-pass2" type="password" autocomplete="new-password" required>
-    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:14px">
-      <input id="su-terms" type="checkbox" style="width:auto;margin-top:4px">
-      <span>I agree to the <a href="/terms" style="color:#27e0ff">Terms</a> and <a href="/privacy" style="color:#27e0ff">Privacy Policy</a>.</span>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-weight:500">
+      <input id="su-terms" type="checkbox" style="margin-top:4px">
+      <span>I agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</span>
     </label>
     <button class="go" type="submit">Create account</button>
   </form>

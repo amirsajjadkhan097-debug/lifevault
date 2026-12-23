@@ -10,6 +10,7 @@ create table public.assets (
   warranty_months int check (warranty_months >= 0),
   warranty_expiry date,
   files jsonb not null default '[]',
+  ocr_text text,
   created_at timestamptz default now(), updated_at timestamptz default now()
 );
 
@@ -18,6 +19,7 @@ create table public.documents (
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   title text not null, category text not null, notes text,
   expiry_date date, files jsonb not null default '[]',
+  ocr_text text,
   created_at timestamptz default now(), updated_at timestamptz default now()
 );
 
@@ -115,3 +117,14 @@ create policy "vault update own" on storage.objects for update to authenticated
   using (bucket_id='vault' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "vault delete own" on storage.objects for delete to authenticated
   using (bucket_id='vault' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Per-user settings (language, email reminders)
+create table if not exists public.user_settings (
+  user_id uuid primary key default auth.uid() references auth.users(id) on delete cascade,
+  email_reminders boolean not null default true,
+  language text not null default 'en' check (language in ('en','ur')),
+  updated_at timestamptz default now()
+);
+alter table public.user_settings enable row level security;
+create policy "own settings" on public.user_settings for all to authenticated
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);

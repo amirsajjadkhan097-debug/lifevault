@@ -1,23 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Connection check | LifeVault</title><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/auth.css">
-<style>.card{max-width:640px}.r{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.r b{min-width:54px}.ok{color:var(--ok)}.no{color:var(--bad)}.r small{color:var(--muted);display:block}</style></head>
-<body><main class="card"><h1 class="brand">Life<span>Vault</span> connection check</h1><p class="tag">Shows whether your Supabase setup is correct. No secrets are displayed.</p><div id="out">Checking…</div><p class="foot"><a href="/login">Back to sign in</a></p></main>
+<title>Connection check | LifeVault</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/auth.css"></head>
+<body class="authbody"><main class="card wide"><h1 class="brand"><span class="brand-mark"><svg class="ico"><use href="/images/icons.svg#logo"/></svg></span>Life<b>Vault</b></h1><p class="tag">Connection check. Shows whether the Supabase setup is correct. No secrets are displayed.</p><div id="out">Checking…</div><p class="foot"><a href="/login">Back to sign in</a></p></main>
 <script src="/config.js"></script>
-<script>
-(async()=>{
-const c=window.LIFEVAULT_CONFIG||{},u=(c.SUPABASE_URL||'').replace(/\/+$/,''),k=c.SUPABASE_ANON_KEY||'',R=[];
-const add=(ok,t,h)=>R.push(`<div class="r"><b class="${ok?'ok':'no'}">${ok?'PASS':'FAIL'}</b><div>${t}${h?`<small>${h}</small>`:''}</div></div>`);
-add(!!u&&!!k,'Vercel variables reached the site',u&&k?'':'SUPABASE_URL or SUPABASE_ANON_KEY is empty. Add both in Vercel, Settings, Environment Variables, then Redeploy.');
-if(u&&k){
- const fmt=/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(u);add(fmt,'SUPABASE_URL format: '+(fmt?u.replace('https://',''):'invalid'),fmt?'':'It must look like https://abcdxyz.supabase.co (no /rest/v1, no spaces).');
- let role='unknown';try{role=JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role}catch(e){}
- if(k.startsWith('sb_publishable_'))add(true,'Key type: publishable key','If sign-in fails, use the Legacy anon key instead (Supabase, Project Settings, API Keys, Legacy tab).');
- else if(k.startsWith('sb_secret_')||role==='service_role')add(false,'Key type: SECRET key. Remove it now!','Never put a secret/service_role key here. Use the anon public key and rotate the exposed one.');
- else add(role==='anon','Key type: '+role,role==='anon'?'':'Expected the anon public key (starts with eyJ).');
- try{const h=await fetch(u+'/auth/v1/health',{headers:{apikey:k}});add(h.ok,'Supabase Auth reachable (HTTP '+h.status+')',h.ok?'':'The project URL or key is wrong, or the project is paused.');}catch(e){add(false,'Cannot reach Supabase','Typo in SUPABASE_URL, or the project is paused (Supabase dashboard).');}
- try{const g=await fetch(u+'/auth/v1/settings',{headers:{apikey:k}});if(g.ok){const j=await g.json();const em=j.external&&j.external.email!==false&&!j.disable_signup;add(em,'Email sign-up enabled',em?'':'Turn on Email provider and Allow new users to sign up (Supabase, Authentication, Providers, Email).');const ac=!!j.mailer_autoconfirm;add(true,'Email confirmation: '+(ac?'OFF (accounts work immediately)':'ON (users must click the email link)'),ac?'':'Supabase free built-in email only sends to your own team address and a few per hour. For testing, switch Confirm email OFF. For real users, set up custom SMTP.');}}catch(e){}
- try{const t=await fetch(u+'/rest/v1/assets?select=id&limit=1',{headers:{apikey:k,Authorization:'Bearer '+k}});add(t.status===200,'Database tables found (HTTP '+t.status+')',t.status===200?'':'schema.sql was not run. Paste it into Supabase SQL Editor and click Run.');}catch(e){add(false,'Database check failed','Network error.');}
-}
-document.getElementById('out').innerHTML=R.join('');})();
-</script></body></html>
+<script src="/js/status.js"></script>
+</body></html>

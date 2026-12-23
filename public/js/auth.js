@@ -16,6 +16,7 @@
   $('t-signup').onclick = () => view('signup');
   $('to-reset').onclick = () => view('reset');
   $('back-signin').onclick = () => view('signin');
+  if (new URLSearchParams(location.search).get('mode') === 'signup') view('signup');
 
   if (!window.lvConfigured) {
     show('Cloud sign-in is not configured yet. Add SUPABASE_URL and SUPABASE_ANON_KEY in Vercel (see SETUP.md), then redeploy.');

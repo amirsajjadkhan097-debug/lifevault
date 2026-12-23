@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog admin | LifeVault</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="adm">
+<header class="ad-top">
+  <div class="ad-bar">
+    <a class="ad-brand" href="/admin">Life<b>Vault</b> <span>Blog admin</span></a>
+    <div class="ad-user hide" id="user-box"><span id="user-email" class="muted"></span><button class="btn sm" id="btn-signout" type="button">Sign out</button></div>
+  </div>
+</header>
+
+<main class="ad-main" id="main">
+  <noscript><p class="ad-note bad">This page needs JavaScript.</p></noscript>
+  <div id="notice" class="ad-note hide" role="alert" aria-live="polite"></div>
+
+  <!-- sign in -->
+  <section id="v-login" class="ad-card ad-narrow hide">
+    <h1>Sign in</h1>
+    <p class="muted">Use the same email and password as your LifeVault account.</p>
+    <form id="f-login" novalidate>
+      <label for="li-email">Email</label><input id="li-email" type="email" autocomplete="email" required>
+      <label for="li-pass" style="margin-top:12px">Password</label><input id="li-pass" type="password" autocomplete="current-password" required>
+      <button class="btn pri" id="li-go" type="submit" style="margin-top:16px;width:100%">Sign in</button>
+    </form>
+  </section>
+
+  <!-- not admin -->
+  <section id="v-denied" class="ad-card ad-narrow hide">
+    <h1>No access</h1>
+    <p>This account is not an admin. Run the SQL line in BLOG_NOTES.md</p>
+    <p class="muted">Signed in as <strong id="denied-email"></strong>.</p>
+    <button class="btn" id="btn-denied-out" type="button">Sign out</button>
+  </section>
+
+  <!-- list -->
+  <section id="v-list" class="hide">
+    <div class="ad-head"><h1>Articles</h1><button class="btn pri" id="btn-new" type="button"><svg class="ico" aria-hidden="true"><use href="/images/icons.svg#plus"/></svg> New post</button></div>
+    <div class="ad-card ad-table-wrap"><table class="ad-table" id="post-table">
+      <thead><tr><th>Title</th><th>Status</th><th>Date</th><th class="ad-actions-h">Actions</th></tr></thead>
+      <tbody id="post-rows"></tbody>
+    </table><p id="list-empty" class="muted hide" style="padding:18px">No articles yet. Click "New post" to write your first one.</p></div>
+  </section>
+
+  <!-- editor -->
+  <section id="v-edit" class="hide">
+    <div class="ad-head">
+      <h1 id="ed-heading">New post</h1>
+      <div class="ad-btns">
+        <button class="btn" id="btn-back" type="button"><svg class="ico" aria-hidden="true"><use href="/images/icons.svg#back"/></svg> All posts</button>
+        <button class="btn" id="btn-draft" type="button">Save draft</button>
+        <button class="btn pri" id="btn-publish" type="button">Publish</button>
+      </div>
+    </div>
+    <p class="ad-status muted" id="ed-status"></p>
+
+    <form id="f-post" class="ad-card" novalidate autocomplete="off">
+      <div class="ad-grid">
+        <div class="ad-full"><label for="p-title">Title</label><input id="p-title" maxlength="200" required></div>
+        <div class="ad-full"><label for="p-slug">Web address (slug)</label>
+          <div class="ad-slug"><span class="muted">/blog/</span><input id="p-slug" maxlength="120" spellcheck="false"></div>
+          <small class="muted" id="slug-help">Lowercase letters, numbers and hyphens only. Made from the title automatically.</small></div>
+        <div class="ad-full"><label for="p-excerpt">Short summary (shown on cards and in search results)</label><textarea id="p-excerpt" rows="2" maxlength="300"></textarea></div>
+        <div><label for="p-tags">Tags (comma separated)</label><input id="p-tags" placeholder="warranty, receipts"></div>
+        <div><label for="p-date">Publish date and time</label><input id="p-date" type="datetime-local"><small class="muted">Leave empty to publish immediately. A future date schedules the post.</small></div>
+        <div class="ad-full"><label>Cover image</label>
+          <div class="ad-cover">
+            <div class="ad-cover-prev" id="cover-prev"><span class="muted">No cover image</span></div>
+            <div class="ad-cover-btns">
+              <input id="cover-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hide">
+              <button class="btn sm" type="button" id="btn-cover">Upload image</button>
+              <button class="btn sm hide" type="button" id="btn-cover-rm">Remove</button>
+              <small class="muted">JPG, PNG, WebP or GIF, up to 5 MB. 1200 x 630 works best.</small>
+            </div>
+          </div></div>
+        <div><label for="p-mtitle">SEO title (optional)</label><input id="p-mtitle" maxlength="120"><small class="muted"><span id="mt-count">0</span>/60 recommended</small></div>
+        <div><label for="p-mdesc">SEO description (optional)</label><textarea id="p-mdesc" rows="2" maxlength="300"></textarea><small class="muted"><span id="md-count">0</span>/160 recommended</small></div>
+        <div class="ad-full ad-check"><label><input id="p-published" type="checkbox"> Published (visible on the website)</label></div>
+      </div>
+    </form>
+
+    <div class="ad-card ad-editor">
+      <div class="ad-toolbar" id="toolbar" role="toolbar" aria-label="Formatting">
+        <button type="button" data-cmd="h2" title="Heading">H2</button>
+        <button type="button" data-cmd="h3" title="Sub-heading">H3</button>
+        <button type="button" data-cmd="bold" title="Bold"><b>B</b></button>
+        <button type="button" data-cmd="italic" title="Italic"><i>I</i></button>
+        <button type="button" data-cmd="link" title="Link">Link</button>
+        <button type="button" data-cmd="image" title="Upload an image and insert it">Image</button>
+        <button type="button" data-cmd="ul" title="Bulleted list">List</button>
+        <button type="button" data-cmd="ol" title="Numbered list">1. List</button>
+        <button type="button" data-cmd="quote" title="Quote">Quote</button>
+        <input id="img-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hide">
+        <span class="ad-tabs"><button type="button" id="tab-write" aria-pressed="true">Write</button><button type="button" id="tab-prev" aria-pressed="false">Preview</button></span>
+      </div>
+      <div class="ad-split" id="split">
+        <textarea id="p-content" spellcheck="true" aria-label="Article body in Markdown" placeholder="Write your article here. Use ## for headings."></textarea>
+        <div class="ad-preview prose" id="preview" aria-label="Preview"></div>
+      </div>
+      <p class="muted ad-foot"><span id="wc">0 words</span> · <span id="rt">1 min read</span></p>
+    </div>
+  </section>
+</main>
+<div id="toast" class="ad-toast hide" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script src="/js/supabase-client.js"></script>
+<script src="/js/md.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

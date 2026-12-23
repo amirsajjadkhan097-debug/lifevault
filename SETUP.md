@@ -1,29 +1,27 @@
-# LifeVault setup (≈15 minutes)
+# LifeVault – Final Setup (do this once)
 
-## 1. Supabase
-1. supabase.com → New project (pick a region near your users).
-2. SQL Editor → paste all of `supabase/schema.sql` → Run. This creates the tables, Row Level Security, the private `vault` storage bucket and its policies.
-3. Authentication → URL Configuration: Site URL `https://www.lifevault.digital`; add Redirect URLs `https://www.lifevault.digital/login` and `https://lifevault.digital/login`.
-4. Authentication → Providers → Email: keep "Confirm email" on.
-5. Project Settings → API: copy the Project URL and the **anon public** key. Never use `service_role` in this project.
+Stack: static site + Vercel serverless (`/api`) + Supabase. After setup you only post articles from `/admin`.
+
+## 1. Supabase (SQL Editor, in this order)
+1. `supabase/schema.sql` (new project). If the database already exists from the old version, run `supabase/upgrade_v2.sql` instead.
+2. `supabase/blog.sql` (blog tables, `blog` image bucket, 3 sample articles).
+3. Make yourself admin (after you have signed up on the site once):
+   `insert into public.admins select id from auth.users where email='amir71485@gmail.com';`
+4. `supabase/reminders.sql` and the Edge Functions: follow `FUNCTIONS_SETUP.md` (needs a free Resend account and a verified sending domain). Without this, email reminders and "Delete account" will not work. Until done, consider removing "Email reminders" from /pricing.
+5. Auth > URL Configuration: Site URL `https://www.lifevault.digital`, add redirect `https://www.lifevault.digital/*`. Set up SMTP (Resend) so confirmation emails are reliable.
 
 ## 2. Vercel
-1. Project → Settings → Environment Variables: add `SUPABASE_URL` and `SUPABASE_ANON_KEY` (all environments).
-2. Framework preset: Other. `vercel.json` already sets build command and output folder `public`.
-3. Push this folder to https://github.com/amirsajjadkhan097-debug/lifevault (main branch) → Vercel redeploys.
+Environment variables: `SUPABASE_URL`, `SUPABASE_ANON_KEY` (anon key only, never the service key). Deploy the folder (build runs `build-config.js`).
 
-## 3. Check it works
-- Open /status first: all lines should say PASS. Then /login, register, confirm email, sign in.
-- Not configured? The login page shows a clear warning instead of pretending to save.
+## 3. After deploy
+- Open `/status` to see which parts are working.
+- Submit `https://www.lifevault.digital/sitemap.xml` in Google Search Console.
+- Posting articles: see `BLOG_NOTES.md` (log in, open `/admin`, write in Markdown, add a cover image, Publish). No redeploy needed; pages refresh within about 5 minutes.
 
-## Notes
-- `config.js` is generated at build time and holds only the public anon key; data safety comes from RLS.
-- Status: written but NOT yet tested against a live Supabase project (no network here). Test steps above are yours to confirm.
+## 4. Owner test checklist
+Register and log in; add an asset by scanning a real bill and check the filled values; attach a photo; add a vehicle, fuel and service; add a document with an expiry; search; print a report; Backup then Restore; Settings: Urdu language, email reminders, Delete account (use a test account); post a test article and open it at `/blog`; install on phone (Add to Home Screen).
 
-## Sign-up not working? (most common problems)
-1. Open `/status` on your site. Every line must say PASS.
-2. Supabase's built-in email only sends to your own team email and only a few per hour.
-   - For testing: Supabase, Authentication, Providers, Email, turn **Confirm email OFF**. New accounts then work instantly.
-   - For real users: Authentication, Emails, SMTP Settings, add a custom SMTP (for example Resend, Brevo or Gmail app password).
-3. After changing Vercel variables you must click **Redeploy**.
-4. Use the **anon public** key (starts with `eyJ`). If you only see `sb_publishable_` keys and sign-in fails, open the Legacy API Keys tab and use the anon key.
+## Not built / not tested (honest list)
+- Not built: family sharing, email-forward document intake, PDF scanning, Urdu-text scanning (OCR is English only), self-hosted fonts/libraries, SRI hashes.
+- Not tested against real services: Supabase RLS/storage/SQL, Edge Functions, Resend, Vercel runtime, OCR accuracy on real bills. UI was tested with mocked data on desktop and 390px mobile.
+- Share-to-app works on Android only (iOS does not support it). Urdu translation is partial.

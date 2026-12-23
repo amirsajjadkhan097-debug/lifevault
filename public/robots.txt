@@ -3,4 +3,5 @@ Allow: /
 Disallow: /app
 Disallow: /login
 Disallow: /status
+Disallow: /admin
 Sitemap: https://www.lifevault.digital/sitemap.xml
